@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Premium Calculator</title>
+<style>
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#141e30,#243b55);
+font-family:Arial;
+}
+
+.calculator{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(255,255,255,0.1);
+}
+
+#display{
+width:100%;
+height:70px;
+font-size:2rem;
+text-align:right;
+border:none;
+border-radius:15px;
+margin-bottom:15px;
+padding-right:10px;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,80px);
+gap:10px;
+}
+
+button{
+height:80px;
+border:none;
+border-radius:50%;
+font-size:1.5rem;
+background:#374151;
+color:white;
+cursor:pointer;
+}
+
+.operator{
+background:#ff9500;
+}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+<button onclick="clearDisplay()">C</button>
+<button onclick="backspace()">⌫</button>
+<button class="operator" onclick="add('/')">÷</button>
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="calculate()">=</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+</div>
+</div>
+
+<script>
+const display=document.getElementById("display");
+
+function add(v){display.value+=v;}
+function clearDisplay(){display.value="";}
+function backspace(){display.value=display.value.slice(0,-1);}
+function calculate(){
+try{
+display.value=eval(display.value);
+}catch{
+display.value="Error";
+}
+}
+</script>
+
+</body>
+</html>
